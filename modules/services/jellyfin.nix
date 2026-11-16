@@ -77,6 +77,7 @@ in
         PGID = toString config.users.groups.users.gid;
         TZ = "America/Sao_Paulo";
       };
+      autoStart = false;
     };
   };
 

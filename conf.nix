@@ -15,12 +15,12 @@
     ./modules/pkgs/system.nix
     ./modules/pkgs/fonts.nix
     ./modules/home/user.nix
-    #./modules/services/apache.nix
-    #./modules/services/create_ap.nix
+    # ./modules/services/apache.nix
+    # ./modules/services/create_ap.nix
     ./modules/services/jellyfin.nix
-    #./modules/services/mysql.nix
+    # ./modules/services/mysql.nix
     ./modules/services/mongodb.nix
-    ./modules/services/postgres.nix
+    # ./modules/services/postgres.nix
   ];
   # latest kernel
   boot.kernelPackages = pkgs.linuxPackages_latest;
@@ -53,6 +53,27 @@
   };
   # touchpad
   services.libinput.enable = true;
+  # Enable the CUPS printing service
+  services.printing.enable = true;
+
+  # Install driver packages for Brother printers.
+  # 'brlaser' supports many Brother laser printers.
+  # 'brgenml1cupswrapper' provides generic drivers for a wider range of models.
+  services.printing.drivers = with pkgs; [
+    brlaser
+    brgenml1cupswrapper
+    brgenml1lpr
+  ];
+
+  # Enable the graphical CUPS administration tool
+  programs.system-config-printer.enable = true;
+
+  # Enable Avahi for automatic network printer discovery (mDNS)
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    openFirewall = true;
+  };
 
   nix.settings.experimental-features = [
     "nix-command"
